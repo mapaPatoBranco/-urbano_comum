@@ -53,11 +53,13 @@ const catLabels = {
 // ============================================================
 // 5. MAPA
 // ============================================================
-const limitesPatoBranco = [[-26.33, -52.83], [-26.05, -52.55]];
+// Área original: [[-26.33, -52.83], [-26.05, -52.55]] (0,28° x 0,28°)
+// Ampliada: +0,07° ao sul; +0,11° ao norte, oeste e leste
+const limitesPatoBranco = [[-26.40, -52.94], [-25.94, -52.44]];
 
 const map = L.map('map', {
   maxZoom: 20,
-  minZoom: 13,
+  minZoom: 12,
   maxBounds: limitesPatoBranco,
   maxBoundsViscosity: 1.0
 }).setView([-26.2289, -52.6703], 14);
