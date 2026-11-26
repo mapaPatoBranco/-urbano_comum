@@ -20,7 +20,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text-primary, #333);
       cursor: pointer;
       line-height: 1.4;
@@ -70,23 +70,23 @@
     <div id="gear-menu-wrapper">
       <div style="position:relative;display:inline-block;">
         <button id="btn-admin-login" title="Área administrativa">⚙</button>
-        <span id="badge-gear" style="display:none;position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#d61616;border:2px solid var(--bg-primary);font-size:9px;font-weight:700;color:white;align-items:center;justify-content:center;pointer-events:none;"></span>
+        <span id="badge-gear" style="display:none;position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#d61616;border:2px solid var(--bg-primary);font-size:10px;font-weight:700;color:white;align-items:center;justify-content:center;pointer-events:none;"></span>
       </div>
       <div id="gear-dropdown" style="display:none;">
         <div class="gear-section-label">Conta</div>
         <button id="btn-menu-login">Login</button>
         <div id="dropdown-admin-logado" style="display:none;">
-          <div id="dropdown-admin-email" style="font-size:11px;color:var(--text-secondary);padding:4px 16px 6px;"></div>
+          <div id="dropdown-admin-email" style="font-size:13px;color:var(--text-secondary);padding:4px 16px 6px;"></div>
           <button id="btn-logout" style="color:#e53935;">Sair</button>
         </div>
         <button id="btn-menu-sugestoes">Sugestões</button>
         <div class="gear-divider"></div>
         <div class="gear-section-label">Meus registros</div>
-        <button id="btn-menu-meus-envios">Meus envios <span id="badge-meus-envios" style="display:none;background:#d61616;color:white;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:4px;"></span></button>
+        <button id="btn-menu-meus-envios">Meus envios <span id="badge-meus-envios" style="display:none;background:#d61616;color:white;font-size:12px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:4px;"></span></button>
         <div id="gear-admin-section" style="display:none;">
           <div class="gear-divider"></div>
           <div class="gear-section-label">Administração</div>
-          <button id="btn-menu-moderacao">Fila de moderação <span id="badge-moderacao" style="display:none;background:#d61616;color:white;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:4px;"></span></button>
+          <button id="btn-menu-moderacao">Fila de moderação <span id="badge-moderacao" style="display:none;background:#d61616;color:white;font-size:12px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:4px;"></span></button>
         </div>
         <div class="gear-divider"></div>
         <div class="gear-section-label">Aparência</div>
@@ -113,7 +113,7 @@
 
 <!-- HINT DE INSTRUÇÃO (aparece depois das boas-vindas) -->
 <div class="hint" id="hint-box" style="display:none;">
-  <span>Clique em qualquer ponto do mapa para registrar um problema urbano.</span>
+  <span>Dê 2 cliques no mapa para registrar um problema.</span>
   <button id="close-hint">×</button>
 </div>
 
@@ -229,7 +229,7 @@
 
     <label>Foto <span style="color:var(--text-secondary);font-weight:400;">(opcional)</span></label>
     <div id="foto-upload-area" style="margin-bottom:15px;">
-      <label id="foto-label" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border-color);border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-secondary);background:var(--bg-surface);transition:border-color 0.2s, color 0.2s, background 0.2s;" onmouseover="this.style.borderColor='#d61616';this.style.color='#d61616';" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)';">
+      <label id="foto-label" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border-color);border-radius:8px;cursor:pointer;font-size:15px;color:var(--text-secondary);background:var(--bg-surface);transition:border-color 0.2s, color 0.2s, background 0.2s;" onmouseover="this.style.borderColor='#d61616';this.style.color='#d61616';" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)';">
         <span id="foto-label-texto">Anexar foto</span>
         <input type="file" id="foto-input" accept="image/*" style="display:none;" />
       </label>
@@ -254,7 +254,7 @@
     <input type="email" id="admin-email" placeholder="seu@email.com" style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ddd;border-radius:8px;font-family:inherit;" />
     <label>Senha</label>
     <input type="password" id="admin-senha" placeholder="••••••••" style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ddd;border-radius:8px;font-family:inherit;" />
-    <p id="admin-erro" style="color:#e53935;font-size:12px;margin-bottom:10px;display:none;"></p>
+    <p id="admin-erro" style="color:#e53935;font-size:14px;margin-bottom:10px;display:none;"></p>
     <div class="modal-btns">
       <button class="btn-cancel" id="btn-admin-cancel">Cancelar</button>
       <button class="btn-save" id="btn-admin-entrar">Entrar</button>
@@ -268,10 +268,10 @@
     <h3>Enviar Sugestão</h3>
     <label>Sua sugestão</label>
     <textarea id="sugestao-texto" placeholder="Escreva sua sugestão, ideia ou feedback..." style="min-height:100px;"></textarea>
-    <label>Contato <span style="color:#aaa;font-weight:400;">(opcional)</span></label>
-    <input type="text" id="sugestao-contato" placeholder="E-mail ou WhatsApp..." style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ddd;border-radius:8px;font-family:inherit;font-size:13px;" />
-    <p id="sugestao-erro" style="color:#e53935;font-size:12px;margin-bottom:10px;display:none;"></p>
-    <p id="sugestao-ok" style="color:#d61616;font-size:12px;margin-bottom:10px;display:none;">✓ Sugestão enviada! Obrigado.</p>
+    <label>Contato <span style="color:var(--text-secondary);font-weight:400;">(opcional)</span></label>
+    <input type="text" id="sugestao-contato" placeholder="E-mail ou WhatsApp..." style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ddd;border-radius:8px;font-family:inherit;font-size:15px;" />
+    <p id="sugestao-erro" style="color:#e53935;font-size:14px;margin-bottom:10px;display:none;"></p>
+    <p id="sugestao-ok" style="color:#d61616;font-size:14px;margin-bottom:10px;display:none;">✓ Sugestão enviada! Obrigado.</p>
     <div class="modal-btns">
       <button class="btn-cancel" id="btn-sugestao-cancel">Cancelar</button>
       <button class="btn-save" id="btn-sugestao-enviar">Enviar</button>
@@ -283,7 +283,7 @@
 <div class="modal-bg" id="modal-moderacao">
   <div class="modal" style="width:460px;max-height:80vh;overflow-y:auto;">
     <h3>Fila de moderação</h3>
-    <p id="moderacao-vazio" style="display:none;font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0;">Nenhuma foto aguardando aprovação.</p>
+    <p id="moderacao-vazio" style="display:none;font-size:15px;color:var(--text-secondary);text-align:center;padding:20px 0;">Nenhuma foto aguardando aprovação.</p>
     <div id="moderacao-lista" style="display:flex;flex-direction:column;gap:10px;"></div>
     <div class="modal-btns" style="margin-top:16px;">
       <button class="btn-cancel" id="btn-moderacao-fechar">Fechar</button>
@@ -295,9 +295,9 @@
 <div class="modal-bg" id="modal-meus-envios">
   <div class="modal" style="width:400px;">
     <h3>Meus envios</h3>
-    <div id="meus-envios-aviso" style="display:none;background:rgba(214,22,22,0.08);border:1px solid rgba(214,22,22,0.2);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#900c0c;line-height:1.5;"></div>
+    <div id="meus-envios-aviso" style="display:none;background:rgba(214,22,22,0.08);border:1px solid rgba(214,22,22,0.2);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:14px;color:#900c0c;line-height:1.5;"></div>
     <div id="meus-envios-lista" style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;"></div>
-    <p id="meus-envios-vazio" style="display:none;font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0;">Você ainda não registrou nenhum ponto.</p>
+    <p id="meus-envios-vazio" style="display:none;font-size:15px;color:var(--text-secondary);text-align:center;padding:20px 0;">Você ainda não registrou nenhum ponto.</p>
     <div class="modal-btns" style="margin-top:16px;">
       <button class="btn-cancel" id="btn-meus-envios-fechar">Fechar</button>
     </div>

@@ -7,36 +7,36 @@
   --bg-secondary:  #f5f5f0;
   --bg-surface:    #ffffff;
   --text-primary:  #1a1a1a;
-  --text-secondary:#888888;
+  --text-secondary:#505050;
   --border-color:  #e0e0d8;
   --border-light:  #f0f0ea;
   --input-border:  #dddddd;
   --logo-filter:   grayscale(100%);
   --modal-bg:      rgba(255, 255, 255, 0.692);
   --modal-border:  rgba(255, 255, 255, 0.507);
-  --hint-bg:       rgba(214, 22, 22, 0.4);
-  --hint-color:    #8b0000;
-  --hint-border:   rgba(214, 22, 22, 0.35);
+  --hint-bg:       rgba(255, 130, 120, 0.92);
+  --hint-color:    #000000;
+  --hint-border:   rgba(160, 20, 20, 0.45);
 }
 
 /* ============================================================
    VARIÁVEIS DE TEMA — ESCURO
    ============================================================ */
 [data-theme="dark"] {
-  --bg-primary:    #272727;
-  --bg-secondary:  #494949;
-  --bg-surface:    #494949;
-  --text-primary:  #e8e8e3;
-  --text-secondary:#c9c9c9;
-  --border-color:  #7e7e7e;
-  --border-light:  #7e7e7e;
-  --input-border:  #7e7e7e;
+  --bg-primary:    #3b4046;
+  --bg-secondary:  #4a5058;
+  --bg-surface:    #4a5058;
+  --text-primary:  #f1f1ee;
+  --text-secondary:#d3d7dc;
+  --border-color:  #6a7179;
+  --border-light:  #6a7179;
+  --input-border:  #6a7179;
   --logo-filter:   grayscale(100%) invert(1) brightness(0.75);
-  --modal-bg:      rgba(30, 30, 30, 0.836);
-  --modal-border:  rgba(255, 255, 255, 0.08);
-  --hint-bg:       rgba(214, 22, 22, 0.55);
-  --hint-color:    #e02929;
-  --hint-border:   rgba(255, 82, 82, 0.35);
+  --modal-bg:      rgba(59, 64, 70, 0.9);
+  --modal-border:  rgba(255, 255, 255, 0.12);
+  --hint-bg:       rgba(255, 130, 120, 0.92);
+  --hint-color:    #000000;
+  --hint-border:   rgba(160, 20, 20, 0.45);
     backdrop-filter: saturate(180%) blur(2px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
 }
@@ -129,7 +129,7 @@ header {
 }
 
 #titulo-urbano-comum {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 400;
   color: #d61616;
   font-family: 'Bebas Neue', sans-serif;
@@ -143,7 +143,7 @@ header {
   opacity: 0.75;
 }
 
-header span { font-size: 11px; color: var(--text-secondary); }
+header span { font-size: 13px; color: var(--text-secondary); }
 
 /* --- DROPDOWN DA ENGRENAGEM --- */
 #gear-menu-wrapper {
@@ -159,13 +159,13 @@ header span { font-size: 11px; color: var(--text-secondary); }
   border-radius: 10px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.18);
   overflow: hidden;
-  min-width: 180px;
+  min-width: 200px;
   z-index: 10000;
 }
 
 /* Rótulos de seção dentro do dropdown */
 .gear-section-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -188,7 +188,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   border: none;
   padding: 10px 16px;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-primary);
   cursor: pointer;
   font-family: inherit;
@@ -256,7 +256,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
 #admin-status {
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
@@ -269,7 +269,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 3px 10px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   color: var(--text-secondary);
   transition: 0.2s;
@@ -299,7 +299,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.3px;
   padding: 6px 14px;
@@ -326,7 +326,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  min-width: 190px;
+  min-width: 210px;
   max-height: 60vh;
   overflow-y: auto;
   background: var(--bg-primary);
@@ -347,7 +347,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   border-radius: 6px;
   padding: 8px 10px;
   text-align: left;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-primary);
   cursor: pointer;
   font-family: inherit;
@@ -388,7 +388,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   max-width: min(420px, 88vw);
   color: var(--hint-color);
   padding: 10px 12px 10px 16px;
-  font-size: 12px;
+  font-size: 14px;
   border-radius: 8px;
   border: 1px solid var(--hint-border);
   pointer-events: auto;
@@ -436,7 +436,7 @@ header span { font-size: 11px; color: var(--text-secondary); }
   background: var(--bg-primary);
   border-top: 1px solid var(--border-color);
   padding: 6px 20px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   flex-shrink: 0;
 }
@@ -445,7 +445,7 @@ footer {
   background: var(--bg-primary);
   padding: 0px;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-secondary);
   flex-shrink: 0;
 }
@@ -460,7 +460,7 @@ footer {
   padding: 12px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  font-size: 11px;
+  font-size: 13px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
@@ -475,7 +475,7 @@ footer {
   border-radius: 4px;
   background: linear-gradient(to right, #2f6fd6, #2f6fd6, #4fb8c9, #7fc94a, #f0a324, #e6432f);
 }
-.heat-legend-label { font-size: 10px; color: var(--text-secondary); white-space: nowrap; }
+.heat-legend-label { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
 
 /* --- MODAIS --- */
 .modal-bg {
@@ -526,7 +526,7 @@ footer {
 }
 
 .modal-sobre-conteudo h2 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 18px;
@@ -534,7 +534,7 @@ footer {
 }
 
 .modal-sobre-conteudo p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-primary);
   line-height: 1.7;
   margin-bottom: 12px;
@@ -543,8 +543,8 @@ footer {
 
 .modal-sobre-conteudo p:last-of-type {
   margin-bottom: 18px;
-  font-size: 11px;
-  color: #4b4b4b;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .sobre-imagem-placeholder {
@@ -597,7 +597,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
@@ -611,8 +611,8 @@ footer {
 }
 
 /* --- MODAL FORMULÁRIO --- */
-.modal h3 { font-size: 16px; margin-bottom: 15px; color: var(--text-primary); }
-.modal label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 5px; }
+.modal h3 { font-size: 18px; margin-bottom: 15px; color: var(--text-primary); }
+.modal label { font-size: 14px; color: var(--text-secondary); display: block; margin-bottom: 5px; }
 
 .modal select,
 .modal textarea {
@@ -622,7 +622,7 @@ footer {
   border: 1px solid var(--input-border);
   border-radius: 8px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   background: var(--bg-surface);
   color: var(--text-primary);
 }
@@ -657,7 +657,7 @@ footer {
   border: 1px solid #c5b8ff;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   outline: none;
   transition: border-color 0.2s;
   background: var(--bg-surface);
@@ -670,28 +670,28 @@ footer {
 
 /* --- LEAFLET: popup em modo escuro --- */
 [data-theme="dark"] .leaflet-popup-content-wrapper {
-  background: #7e7e7e;
-  color: #e8e8e3;
+  background: #4a5058;
+  color: #f1f1ee;
   box-shadow: 0 4px 16px rgba(0,0,0,0.5);
 }
 
 [data-theme="dark"] .leaflet-popup-tip {
-  background: #7e7e7e;
+  background: #4a5058;
 }
 
 [data-theme="dark"] .leaflet-control-zoom a {
-  background: #585858;
-  color: #e8e8e3;
-  border-color: #585858;
+  background: #4a5058;
+  color: #f1f1ee;
+  border-color: #4a5058;
 }
 
 [data-theme="dark"] .leaflet-control-zoom a:hover {
-  background: #7e7e7e;
+  background: #5d646c;
 }
 
 [data-theme="dark"] .leaflet-control-attribution {
-  background: rgba(30,30,30,0.7);
-  color: #888;
+  background: rgba(59,64,70,0.85);
+  color: #d3d7dc;
 }
 
 /* --- BOTÃO DE MAPA DE CALOR (mesmo padrão visual do controle de zoom) --- */
@@ -728,13 +728,13 @@ footer {
 }
 
 [data-theme="dark"] .heat-toggle-control a {
-  background: #585858;
-  color: #e8e8e3;
-  border-color: #585858;
+  background: #4a5058;
+  color: #f1f1ee;
+  border-color: #4a5058;
 }
 
 [data-theme="dark"] .heat-toggle-control a:hover {
-  background: #7e7e7e;
+  background: #5d646c;
 }
 
 [data-theme="dark"] .heat-toggle-control a.active,
@@ -755,7 +755,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 15px;
   background: #fff;
   color: #333;
   text-decoration: none;
@@ -777,12 +777,12 @@ footer {
 }
 
 [data-theme="dark"] .date-filter-control a {
-  background: #585858;
-  color: #e8e8e3;
+  background: #4a5058;
+  color: #f1f1ee;
 }
 
 [data-theme="dark"] .date-filter-control a:hover {
-  background: #7e7e7e;
+  background: #5d646c;
 }
 
 [data-theme="dark"] .date-filter-control a.active {
@@ -791,7 +791,7 @@ footer {
 
 .date-filter-panel {
   position: fixed;
-  width: 210px;
+  width: 230px;
   max-width: calc(100vw - 20px);
   overflow-y: auto;
   background: var(--bg-primary);
@@ -804,7 +804,7 @@ footer {
 }
 
 .date-filter-titulo {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -823,7 +823,7 @@ footer {
   flex: 1 1 auto;
   min-width: 40px;
   padding: 5px 6px;
-  font-size: 11px;
+  font-size: 13px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   background: var(--bg-surface);
@@ -846,7 +846,7 @@ footer {
 
 .date-filter-label {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   margin-bottom: 3px;
 }
@@ -858,7 +858,7 @@ footer {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   background: var(--bg-surface);
   color: var(--text-primary);
 }
@@ -873,7 +873,7 @@ footer {
 .date-filter-btn-aplicar {
   flex: 1;
   padding: 7px 0;
-  font-size: 12px;
+  font-size: 14px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
@@ -909,7 +909,7 @@ footer {
 
 .leaflet-popup-content {
   margin: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -982,7 +982,7 @@ footer {
   background: rgba(214,22,22,0.04);
 }
 .envio-card-titulo {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 4px;
@@ -992,7 +992,7 @@ footer {
   gap: 8px;
 }
 .envio-status-pill {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 10px;
@@ -1003,7 +1003,7 @@ footer {
 .envio-status-pill.removido { background: rgba(214,22,22,0.12);  color: #900c0c; }
 .envio-status-pill.analise  { background: rgba(186,117,23,0.12); color: #854F0B; }
 .envio-foto-status {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -1014,13 +1014,13 @@ footer {
 .envio-foto-status.reprovada { color: #900c0c; }
 .envio-foto-status.analise   { color: #854F0B; }
 .envio-ver-mapa {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   margin-left: auto;
   white-space: nowrap;
 }
 .envio-reenviar {
-  font-size: 11px;
+  font-size: 13px;
   color: #d61616;
   cursor: pointer;
   background: none;
@@ -1035,7 +1035,7 @@ footer {
   .institutional-logos { gap: 20px; }
 
   .hint {
-    font-size: 11px;
+    font-size: 13px;
     padding: 10px 10px 10px 14px;
     gap: 10px;
   }
@@ -1044,7 +1044,7 @@ footer {
     bottom: 10px;
     right: 10px;
     padding: 8px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   header {
@@ -1078,7 +1078,7 @@ footer {
     white-space: nowrap;
     flex-shrink: 0;
     padding: 3px 8px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .toolbar { padding: 6px 12px; }
@@ -1087,4 +1087,35 @@ footer {
   background-color: rgba(229, 57, 53, 0.3);
   padding: 1px 2px;
   border-radius: 3px;
+}
+
+/* --- PLACEHOLDER dos campos: mais contraste --- */
+::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* --- CAMPOS DE TEXTO DOS MODAIS: mesmo tamanho dos selects/textareas --- */
+.modal input[type="date"],
+.modal input[type="email"],
+.modal input[type="password"],
+.modal input[type="text"] {
+  font-size: 15px;
+}
+
+/* --- CELULAR PEQUENO: fonte maior sem estourar o layout --- */
+@media (max-width: 480px) {
+  /* rodapé institucional é um texto longo: sobe só 1px para não "comer" o mapa */
+  footer { font-size: 11px; }
+
+  /* 16px nos campos evita o zoom automático do iPhone ao tocar no campo */
+  .modal select,
+  .modal textarea,
+  .modal input[type="date"],
+  .modal input[type="email"],
+  .modal input[type="password"],
+  .modal input[type="text"],
+  .date-filter-input {
+    font-size: 16px;
+  }
 }

@@ -61,7 +61,8 @@ const map = L.map('map', {
   maxZoom: 20,
   minZoom: 12,
   maxBounds: limitesPatoBranco,
-  maxBoundsViscosity: 1.0
+  maxBoundsViscosity: 1.0,
+  doubleClickZoom: false
 }).setView([-26.2289, -52.6703], 14);
 
 L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
@@ -440,7 +441,7 @@ async function atualizarFilaModeracaoBadge() {
 async function carregarFilaModeracao() {
   const lista = document.getElementById('moderacao-lista');
   const vazio = document.getElementById('moderacao-vazio');
-  lista.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:12px 0;">Carregando...</p>';
+  lista.innerHTML = '<p style="font-size:15px;color:var(--text-secondary);text-align:center;padding:12px 0;">Carregando...</p>';
 
   // Busca fotos pendentes, pontos denunciados e sugestões em paralelo
   const [resFotos, resDenuncias, resSugestoes] = await Promise.all([
@@ -483,10 +484,10 @@ async function carregarFilaModeracao() {
       card.innerHTML = `
         <div style="padding:8px 12px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;" class="card-zoom-header" data-lat="${reg.lat}" data-lng="${reg.lng}" data-id="${reg.id}">
           <div>
-            <span style="font-size:13px;font-weight:600;color:var(--text-primary);">${catLabels[reg.categoria] || reg.categoria}</span>
-            ${reg.descricao ? `<span style="font-size:12px;color:var(--text-secondary);"> — ${reg.descricao.substring(0,40)}${reg.descricao.length>40?'…':''}</span>` : ''}
+            <span style="font-size:15px;font-weight:600;color:var(--text-primary);">${catLabels[reg.categoria] || reg.categoria}</span>
+            ${reg.descricao ? `<span style="font-size:14px;color:var(--text-secondary);"> — ${reg.descricao.substring(0,40)}${reg.descricao.length>40?'…':''}</span>` : ''}
           </div>
-          <span style="font-size:10px;color:var(--text-secondary);white-space:nowrap;">${dataF} 🔍</span>
+          <span style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">${dataF} 🔍</span>
         </div>
         <div style="padding:10px 12px;">
           <img src="${reg.foto_url}" alt="Foto para moderação"
@@ -494,8 +495,8 @@ async function carregarFilaModeracao() {
             onclick="this.style.maxHeight = this.style.maxHeight === 'none' ? '120px' : 'none'"
             onerror="this.style.display='none'" />
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button class="btn-save" style="font-size:12px;padding:6px 14px;" data-id="${reg.id}" data-acao="aprovar">Aprovar</button>
-            <select class="motivo-select" data-id="${reg.id}" style="font-size:12px;padding:6px 8px;border:1px solid var(--input-border);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font-family:inherit;flex:1;min-width:160px;">
+            <button class="btn-save" style="font-size:14px;padding:6px 14px;" data-id="${reg.id}" data-acao="aprovar">Aprovar</button>
+            <select class="motivo-select" data-id="${reg.id}" style="font-size:14px;padding:6px 8px;border:1px solid var(--input-border);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font-family:inherit;flex:1;min-width:160px;">
               <option value="">Reprovar — selecione o motivo...</option>
               ${motivosReprovacao.map(m => `<option value="${m.valor}">${m.label}</option>`).join('')}
             </select>
@@ -541,17 +542,17 @@ async function carregarFilaModeracao() {
       card.innerHTML = `
         <div style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;" class="card-zoom-header" data-lat="${reg.lat}" data-lng="${reg.lng}" data-id="${reg.id}">
           <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
-            <span style="font-size:13px;font-weight:600;color:var(--text-primary);">${catLabels[reg.categoria] || reg.categoria}</span>
-            ${reg.descricao ? `<span style="font-size:12px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"> — ${reg.descricao}</span>` : ''}
+            <span style="font-size:15px;font-weight:600;color:var(--text-primary);">${catLabels[reg.categoria] || reg.categoria}</span>
+            ${reg.descricao ? `<span style="font-size:14px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"> — ${reg.descricao}</span>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-            <span style="padding:2px 8px;background:#e53935;color:white;border-radius:10px;font-size:10px;font-weight:600;">⚑ ${qtd} denúncia${qtd>1?'s':''}</span>
-            <span style="font-size:10px;color:var(--text-secondary);">🔍 ver</span>
+            <span style="padding:2px 8px;background:#e53935;color:white;border-radius:10px;font-size:12px;font-weight:600;">⚑ ${qtd} denúncia${qtd>1?'s':''}</span>
+            <span style="font-size:12px;color:var(--text-secondary);">🔍 ver</span>
           </div>
         </div>
         <div style="padding:0 12px 10px;display:flex;gap:6px;">
-          <button class="btn-save" style="font-size:12px;padding:5px 12px;" data-id="${reg.id}" data-acao="ignorar">Ignorar denúncias</button>
-          <button class="btn-cancel" style="font-size:12px;padding:5px 12px;color:#e53935;border-color:#e53935;" data-id="${reg.id}" data-acao="excluir-ponto">Excluir ponto</button>
+          <button class="btn-save" style="font-size:14px;padding:5px 12px;" data-id="${reg.id}" data-acao="ignorar">Ignorar denúncias</button>
+          <button class="btn-cancel" style="font-size:14px;padding:5px 12px;color:#e53935;border-color:#e53935;" data-id="${reg.id}" data-acao="excluir-ponto">Excluir ponto</button>
         </div>
       `;
 
@@ -604,12 +605,12 @@ async function carregarFilaModeracao() {
       card.innerHTML = `
         <div style="padding:10px 12px;">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;">
-            <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Sugestão</span>
-            <span style="font-size:10px;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;">${dataF}</span>
+            <span style="font-size:15px;font-weight:600;color:var(--text-primary);">Sugestão</span>
+            <span style="font-size:12px;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;">${dataF}</span>
           </div>
-          <p style="font-size:13px;color:var(--text-primary);line-height:1.5;margin:0 0 6px;">${sug.texto}</p>
-          ${sug.contato ? `<p style="font-size:11px;color:var(--text-secondary);margin:0 0 8px;">Contato: ${sug.contato}</p>` : ''}
-          <button class="btn-cancel" style="font-size:12px;padding:5px 12px;" data-acao="marcar-lida">Marcar como lida</button>
+          <p style="font-size:15px;color:var(--text-primary);line-height:1.5;margin:0 0 6px;">${sug.texto}</p>
+          ${sug.contato ? `<p style="font-size:13px;color:var(--text-secondary);margin:0 0 8px;">Contato: ${sug.contato}</p>` : ''}
+          <button class="btn-cancel" style="font-size:14px;padding:5px 12px;" data-acao="marcar-lida">Marcar como lida</button>
         </div>
       `;
       card.querySelector('[data-acao="marcar-lida"]').addEventListener('click', async () => {
@@ -1022,7 +1023,7 @@ function montarPopup(data) {
   const btnExcluir = (ehAutor || adminLogado)
     ? `<button onclick="excluirPonto('${data.id}')"
          style="margin-top:8px;padding:3px 10px;background:#e53935;color:white;
-                border:none;border-radius:4px;cursor:pointer;font-size:11px;">
+                border:none;border-radius:4px;cursor:pointer;font-size:13px;">
          Excluir
        </button>`
     : '';
@@ -1035,13 +1036,13 @@ function montarPopup(data) {
         ? `<button onclick="denunciarPonto('${data.id}')"
               style="margin-top:8px;margin-left:4px;padding:3px 10px;
                      background:#e53935;color:white;border:1px solid #e53935;
-                     border-radius:4px;font-size:11px;cursor:pointer;">
+                     border-radius:4px;font-size:13px;cursor:pointer;">
               ⚑ Denunciado
            </button>`
         : `<button onclick="denunciarPonto('${data.id}')"
               style="margin-top:8px;margin-left:4px;padding:3px 10px;
                      background:white;color:#e53935;border:1px solid #e53935;
-                     border-radius:4px;cursor:pointer;font-size:11px;">
+                     border-radius:4px;cursor:pointer;font-size:13px;">
               ⚑ Denunciar
            </button>`)
     : '';
@@ -1049,8 +1050,8 @@ function montarPopup(data) {
   const btnIgnorarDenuncia = (adminLogado && data.denunciado)
     ? `<button onclick="ignorarDenuncias('${data.id}')"
           style="margin-top:8px;margin-left:4px;padding:3px 10px;
-                 background:white;color:#888;border:1px solid #ccc;
-                 border-radius:4px;cursor:pointer;font-size:11px;">
+                 background:white;color:#555;border:1px solid #999;
+                 border-radius:4px;cursor:pointer;font-size:13px;">
           ✕ Ignorar denúncias
        </button>`
     : '';
@@ -1058,7 +1059,7 @@ function montarPopup(data) {
   const badgeDenuncias = (adminLogado && data.denunciado)
     ? `<div style="margin-top:6px;">
          <span style="display:inline-block;padding:2px 8px;
-           background:#e53935;color:white;border-radius:10px;font-size:10px;font-weight:600;">
+           background:#e53935;color:white;border-radius:10px;font-size:12px;font-weight:600;">
            ⚑ ${data.denuncias} denúncia${data.denuncias > 1 ? 's' : ''}
          </span>
        </div>`
@@ -1089,7 +1090,7 @@ function montarPopup(data) {
       ? `<img src="${data.foto_url}" style="margin-top:8px;width:100%;max-height:120px;object-fit:cover;border-radius:5px;display:block;" />`
       : ''}
     ${adminLogado && data.foto_status === 'analise'
-      ? `<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;background:#d69600;color:white;border-radius:10px;font-size:10px;font-weight:600;">📷 Foto aguardando aprovação</span></div>`
+      ? `<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;background:#d69600;color:white;border-radius:10px;font-size:12px;font-weight:600;">📷 Foto aguardando aprovação</span></div>`
       : ''}
     ${badgeDenuncias}
     <div style="display:flex;flex-wrap:wrap;gap:0;">${btnExcluir}${btnDenunciar}${btnIgnorarDenuncia}</div>
@@ -1207,20 +1208,67 @@ async function carregarRegistros() {
 }
 
 // ============================================================
-// 17. CLICAR NO MAPA → ABRIR MODAL
+// 17. DOIS CLIQUES NO MAPA → ABRIR MODAL
 // ============================================================
-map.on('click', function(e) {
-  pendingLatLng = e.latlng;
+// Um único clique/toque NÃO registra nada (no celular isso atrapalhava o
+// "passeio" pelo mapa). O formulário só abre com dois cliques/toques rápidos
+// e próximos um do outro.
+const modalRegistro = document.getElementById('modal');
+const INTERVALO_DOIS_CLIQUES_MS = 450; // tempo máximo entre os dois cliques
+const DISTANCIA_DOIS_CLIQUES_PX = 40;  // distância máxima entre os dois cliques
+let ultimoCliqueMapa = null;
+
+function abrirModalRegistro(latlng) {
+  pendingLatLng = latlng;
   document.getElementById('cat-select').value = '';
   document.getElementById('desc-input').value = '';
   document.getElementById('alagamento-fields').style.display = 'none';
   limparCamposAlagamento();
   limparFoto();
-  document.getElementById('modal').classList.add('open');
+  modalRegistro.classList.add('open');
+}
+
+function fecharModalRegistro() {
+  modalRegistro.classList.remove('open');
+}
+
+map.on('click', function(e) {
+  const agora = Date.now();
+  const anterior = ultimoCliqueMapa;
+
+  if (anterior
+      && (agora - anterior.t) <= INTERVALO_DOIS_CLIQUES_MS
+      && anterior.ponto.distanceTo(e.containerPoint) <= DISTANCIA_DOIS_CLIQUES_PX) {
+    ultimoCliqueMapa = null;
+    abrirModalRegistro(e.latlng);
+  } else {
+    ultimoCliqueMapa = { t: agora, ponto: e.containerPoint };
+  }
 });
 
-document.getElementById('btn-cancel').onclick = () =>
-  document.getElementById('modal').classList.remove('open');
+// Botão "Cancelar"
+document.getElementById('btn-cancel').onclick = fecharModalRegistro;
+
+// Tecla ESC fecha a caixa de registro (computador)
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && modalRegistro.classList.contains('open')) {
+    fecharModalRegistro();
+  }
+});
+
+// Clicar/tocar FORA da caixa fecha o registro (celular).
+// Só fecha se o toque também COMEÇOU no fundo escurecido — assim, selecionar
+// texto dentro da caixa e soltar fora dela não fecha sem querer.
+let toqueComecouNoFundo = false;
+['mousedown', 'touchstart'].forEach(tipo => {
+  modalRegistro.addEventListener(tipo, e => {
+    toqueComecouNoFundo = (e.target === modalRegistro);
+  }, { passive: true });
+});
+modalRegistro.addEventListener('click', function(e) {
+  if (e.target === modalRegistro && toqueComecouNoFundo) fecharModalRegistro();
+  toqueComecouNoFundo = false;
+});
 
 // ============================================================
 // 18. SALVAR NOVO PONTO
